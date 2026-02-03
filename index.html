@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Market Grocery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#fff;
+    padding: 2px 40px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo img{
+    height:200px;
+}
+
+.search-box{
+    flex:1;
+    margin:0 90px;
+    position:relative;
+    color:white;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 60px 16px 25px;
+    border-radius:40px;
+    border:none;
+    background:#54b154;
+    color:white;
+    font-size:22px;
+    
+}
+.search-box input::placeholder {
+    color: white;
+    opacity: 1;   /* important for full white */
+}
+
+.search-box span{
+    position:absolute;
+    right:25px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:22px;
+    color:white;
+}
+
+/* RIGHT AREA */
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.register-btn{
+    background:#54b154;
+    color:white;
+    border:none;
+    padding:14px 35px;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* ICONS AFTER LOGIN */
+.icons{
+    display:none;
+    align-items:center;
+    gap:18px;
+}
+
+.icons span{
+    font-size:22px;
+    cursor:pointer;
+    color:black;
+}
+
+.profile-pic{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+    cursor:pointer;
+}
+
+/* ================= NAV ================= */
+nav{
+    margin-top:15px;
+    text-align:center;
+}
+
+nav a{
+    margin:0 25px;
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+}
+
+/* ================= HERO ================= */
+.hero{
+    height:85vh;
+    background:
+      linear-gradient(to right, rgba(0,0,0,0.65), rgba(0,0,0,0.2)),
+      url("supermarketbg.png") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    padding:0 60px;
+    color:white;
+}
+
+.hero h1{font-size:60px;}
+.hero h2{font-size:38px;margin:15px 0;}
+.hero p{font-size:18px;max-width:600px;}
+
+/* ================= REGISTER MODAL ================= */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-box{
+    background:white;
+    width:420px;
+    padding:30px;
+    border-radius:15px;
+    position:relative;
+    text-align:center;
+}
+
+.modal-box h2{
+    margin-bottom:25px;
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.modal-box input{
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    border-radius:30px;
+    border:1px solid #54b154;
+    font-size:16px;
+}
+
+.login-btn{
+    background:#54b154;
+    color:white;
+    border:none;
+    padding:14px 50px;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.social{
+    margin:25px 0;
+    display:flex;
+    justify-content:space-around;
+    font-size:26px;
+}
+
+.modal-box p{
+    font-size:14px;
+}
+
+.modal-box span{
+    color:#54b154;
+    cursor:pointer;
+}
+
+/* ================= PROFILE DROPDOWN ================= */
+.profile-wrapper{
+    position:relative;
+}
+
+.profile-menu{
+    display:none;
+    position:absolute;
+    right:0;
+    top:55px;
+    width:260px;
+    background:#4CAF50;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    z-index:3000;
+}
+
+/* TOP AREA */
+.profile-top{
+    background:white;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.profile-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.top-icons span{
+    font-size:20px;
+    margin-left:12px;
+    cursor:pointer;
+    color:black;
+}
+
+/* MENU */
+.profile-links{
+    padding:20px;
+}
+
+.profile-links a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    padding:10px 0;
+}
+
+.profile-links a:hover{
+    text-decoration:underline;
+}
+
+/* HERO BUTTON LINKS */
+.hero-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 32px;
+    border-radius:30px;
+    font-size:16px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+/* SHOP NOW */
+.shop-btn{
+    background:#54b154;
+    color:white;
+}
+
+.shop-btn:hover{
+    background:#459b45;
+}
+
+/* ENQUIRY */
+.enquiry-btn{
+    border:1px solid #ffc107;
+    color:#ffc107;
+}
+
+.enquiry-btn:hover{
+    background:#ffc107;
+    color:black;
+}
+
+/* ===== SINGLE IMAGE SECTION ===== */
+
+
+.prototype-image {
+  width: 100%;          /* container spans full width */
+  padding: 0;           /* remove padding if you want edge-to-edge */
+  background: white;    /* optional background */
+}
+
+.prototype-image img {
+  width: 100%;          /* image fills container width */
+  height: auto;         /* keeps aspect ratio */
+  display: block;       /* removes inline spacing */
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* SECTION */
+.offer-section{
+    width:100%;
+    padding:60px 5%;
+    display:flex;
+    justify-content:space-between;
+    gap:50px;
+}
+
+/* CARD */
+.offer-card{
+    width:50%;
+    text-align:center;
+}
+
+/* IMAGE */
+.offer-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:40px;
+}
+
+/* TEXT */
+.offer-text{
+    margin:25px 0;
+    font-size:20px;
+    color:#222;
+}
+
+/* BUTTON */
+.shop-btn{
+    display:inline-block;
+    padding:15px 45px;
+    background:#2eb82e;
+    color:white;
+    font-size:18px;
+    text-decoration:none;
+    border-radius:35px;
+    transition:0.3s;
+}
+
+.shop-btn:hover{
+    background:#249624;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="header-top">
+
+        <div class="logo">
+            <img src="LOGO.jpg">
+        </div>
+
+        <div class="search-box">
+            
+            <input type="text" placeholder="Search product category">
+            <span>🔍</span>
+        </div>
+
+        <div class="header-right">
+
+            <button class="register-btn" id="registerBtn" onclick="openRegister()">Register</button>
+
+            <div class="icons" id="icons">
+
+                <div class="profile-wrapper">
+                    <img src="user.png" class="profile-pic" onclick="toggleProfileMenu()">
+
+                    <div class="profile-menu" id="profileMenu">
+
+                        <div class="profile-top">
+                            <img src="user.png" class="profile-avatar">
+                            <div class="top-icons">
+                                <span>♡</span>
+                                <span>🛒</span>
+                                <span>🔔</span>
+                            </div>
+                        </div>
+
+                        <div class="profile-links">
+                            <a href="myaccount.html">My Accounts</a>
+                            <a href="">Personal Information</a>
+                            <a href="myinvoice.svg">My order</a>
+                            <a href="trackyourorder.svg">Tracking order</a>
+                            <a href="">Password Manager</a>
+                            <a href="#" onclick="logout()">Logout</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <span>🔔</span>
+                <span>🛒</span>
+
+            </div>
+
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="categories.html">Categories</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contactus.html">Contact us</a>
+        <a href="aboutus.html">About us</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Explore Fresh & Healthy</h1>
+        <h2>Convenience and Trust your way</h2>
+        <p>
+            Your trusted online grocery store for quick, easy,
+            and reliable shopping—freshness delivered within hours.
+        </p>
+        <div style="margin-top:30px; display:flex; gap:20px;">
+
+    <a href="shopping.html" class="hero-btn shop-btn">
+        Shop Now →
+    </a>
+
+    <a href="inquiry.html" class="hero-btn enquiry-btn">
+        Enquiry
+    </a>
+
+</div>
+    </div>
+</section>
+<section class="prototype-image">
+  <img src="seconsection.png" alt="Prototype section image">
+</section>
+<section class="prototype-image">
+  <img src="second2.png" alt="Prototype section image">
+</section>
+<section class="offer-section">
+
+    <!-- LEFT CARD -->
+    <div class="offer-card">
+        <img src="vegetables.png" alt="Fresh Vegetables">
+        <p class="offer-text">Fresh vegetables have 25% OFF</p>
+        <a href="categories.html" class="shop-btn">Shop now</a>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="offer-card">
+        <img src="fruits.png" alt="Fresh Fruits">
+        <p class="offer-text">Fresh fruits have 25% OFF</p>
+        <a href="categories.html" class="shop-btn">Shop now</a>
+    </div>
+
+</section>
+<section class="prototype-image">
+  <img src="third1section.png" alt="Prototype section image">
+</section>
+<section class="prototype-image">
+  <img src="Q12.png" alt="Prototype section image">
+</section>
+<section class="prototype-image">
+  <img src="Q34.png" alt="Prototype section image">
+</section>
+<section class="prototype-image">
+  <img src="FOOTER.png" alt="Prototype section image">
+</section>
+<!-- REGISTER SCREEN -->
+<div class="modal" id="registerModal">
+    <div class="modal-box">
+        <div class="close" onclick="closeRegister()">✕</div>
+        <h2>Register Free !</h2>
+
+        <input type="email" placeholder="Enter your e-mail">
+        <input type="password" placeholder="Password">
+
+        <button class="login-btn" onclick="loginDummy()">Login</button>
+
+        <div class="social">
+            <span>G</span>
+            <span>f</span>
+            <span>📷</span>
+            <span>🐦</span>
+        </div>
+
+        <p>Don't have an account? <span>Create New Account</span></p>
+    </div>
+</div>
+
+
+<script>
+function openRegister(){
+    document.getElementById("registerModal").style.display="flex";
+}
+
+function closeRegister(){
+    document.getElementById("registerModal").style.display="none";
+}
+
+function loginDummy(){
+    closeRegister();
+    document.getElementById("registerBtn").style.display="none";
+    document.getElementById("icons").style.display="flex";
+}
+
+function toggleProfileMenu(){
+    const menu = document.getElementById("profileMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+window.addEventListener("click", function(e){
+    const profile = document.querySelector(".profile-wrapper");
+    const menu = document.getElementById("profileMenu");
+    if(profile && menu && !profile.contains(e.target)){
+        menu.style.display = "none";
+    }
+});
+
+function logout(){
+    document.getElementById("icons").style.display="none";
+    document.getElementById("registerBtn").style.display="block";
+    document.getElementById("profileMenu").style.display="none";
+}
+</script>
+
+</body>
+</html>

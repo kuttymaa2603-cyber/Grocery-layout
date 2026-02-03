@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Market Grocery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#fff;
+    padding:15px 40px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo img{
+    height:70px;
+}
+
+.search-box{
+    flex:1;
+    margin:0 40px;
+    position:relative;
+}
+
+.search-box input{
+    width:100%;
+    padding:16px 60px 16px 25px;
+    border-radius:40px;
+    border:none;
+    background:#54b154;
+    color:white;
+    font-size:18px;
+}
+
+.search-box span{
+    position:absolute;
+    right:25px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:22px;
+    color:white;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.register-btn{
+    background:#54b154;
+    color:white;
+    border:none;
+    padding:14px 35px;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* ================= NAV ================= */
+nav{
+    margin-top:15px;
+    text-align:center;
+}
+
+nav a{
+    margin:0 25px;
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+}
+
+
+/* ===== SINGLE IMAGE SECTION ===== */
+
+
+.prototype-image {
+  width: 100%;          /* container spans full width */
+  padding: 0;           /* remove padding if you want edge-to-edge */
+  background: white;    /* optional background */
+}
+
+.prototype-image img {
+  width: 100%;          /* image fills container width */
+  height: auto;         /* keeps aspect ratio */
+  display: block;       /* removes inline spacing */
+}
+
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== HEADER & FOOTER PLACEHOLDER ===== */
+header, footer{
+  padding:20px;
+  text-align:center;
+  background:white;
+  color:#fff;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-section{
+  display:flex;
+  padding:20px;
+  gap:20px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* PRODUCT SECTION */
+.product-section {
+    width: 100%;
+    background: #fff;
+}
+
+.product-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    gap: 50px;
+    padding: 40px;
+}
+
+/* IMAGE */
+.product-image {
+    flex: 1;
+    background: #e9f59b;
+    padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    text-align: center;
+}
+
+.product-image img {
+    width: 100%;
+    max-width: 300px;
+}
+
+.discount {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: #4caf50;
+    color: white;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.stars {
+    color: gold;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.product-image .price {
+    background: #4caf50;
+    color: white;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* INFO */
+.product-info {
+    flex: 1;
+}
+
+.product-info h2 {
+    margin-top: 0;
+}
+
+.product-info p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* BUTTONS */
+.action-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.checkout {
+    background: #4caf50;
+    color: white;
+}
+
+.cart {
+    border: 2px solid orange;
+    color: orange;
+}
+
+/* SIMILAR PRODUCTS */
+.similar-section {
+    width: 100%;
+    padding: 20px 40px 40px;
+}
+
+.cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card {
+    width: 220px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    position: relative;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.offer {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: yellowgreen;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.category {
+    color: green;
+    font-size: 12px;
+}
+
+.rating {
+    color: gold;
+}
+
+.add {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid red;
+    color: red;
+    text-decoration: none;
+    border-radius: 4px;
+}
+.search-box input::placeholder {
+    color: white;
+    opacity: 1;   /* important for full white */
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="logo">
+            <img src="LOGO.jpg">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <span>🔍</span>
+        </div>
+
+        <div class="header-right">
+            <button class="register-btn">Register</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="shopping.html">Shopping</a>
+        <a href="categories.html">Categories</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="contactus.html">Contact us</a>
+        <a href="aboutus.html">About us</a>
+    </nav>
+</header>
+
+   <!-- PRODUCT SECTION -->
+<section class="product-section">
+    <div class="product-wrapper">
+
+        <div class="product-image">
+            <img src="bhgu.png" alt="Aashirvaad Atta">
+            <span class="discount">25% Off</span>
+            <div class="stars">★★★★★</div>
+            <div class="price">$200</div>
+        </div>
+
+        <div class="product-info">
+            <h2>Aashirvaad Atta</h2>
+
+            <h4>Freshness & Quality Focus</h4>
+
+            <p>
+                Made from the finest wheat grains, Aashirvaad Atta brings you soft,
+                fluffy rotis packed with natural goodness and taste.
+            </p>
+
+            <p>
+                Trusted by millions of Indian households, Aashirvaad Atta delivers
+                the authentic taste of home with every meal.
+            </p>
+
+            <p>
+                Rich in fiber and essential nutrients, Aashirvaad Atta helps your
+                family stay healthy and energized every day.
+            </p>
+
+            <div class="action-buttons">
+                <a href="billing.html" class="btn checkout">Checkout</a>
+                <a href="cart.html" class="btn cart">Addcart+</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SIMILAR PRODUCTS -->
+<section class="similar-section">
+    <h3>Similar Products</h3>
+
+    <div class="cards">
+
+        <div class="card">
+            <span class="offer">20% off</span>
+            <img src="Group 30673.png">
+            <p class="category">Grocery</p>
+            <p class="name">Almond</p>
+            <p class="rating">★ 4.5</p>
+            <p class="price">$134</p>
+            <a href="cart.html" class="add">Add</a>
+        </div>
+
+        <div class="card">
+            <span class="offer">20% off</span>
+            <img src="Double-Horse-Puttupodi-White.png">
+            <p class="category">Grocery</p>
+            <p class="name">Sugar 1kg</p>
+            <p class="rating">★ 4.5</p>
+            <p class="price">$50</p>
+            <a href="cart.html" class="add">Add</a>
+        </div>
+
+        <div class="card">
+            <span class="offer">20% off</span>
+            <img src="Bhagyalakshmi-Ragi-Flour.png">
+            <p class="category">Grocery</p>
+            <p class="name">Ragi Flour</p>
+            <p class="rating">★ 4.5</p>
+            <p class="price">$320</p>
+            <a href="cart.html" class="add">Add</a>
+        </div>
+
+        <div class="card">
+            <span class="offer">20% off</span>
+            <img src="bhgu.png">
+            <p class="category">Grocery</p>
+            <p class="name">Aashirvaad Atta</p>
+            <p class="rating">★ 4.5</p>
+            <p class="price">$200</p>
+            <a href="cart.html" class="add">Add</a>
+        </div>
+
+    </div>
+</section>
+<section class="section-one">
+</section>
+
+<section class="prototype-image">
+  <img src="FOOTER.png" alt="Prototype section image">
+</section>
+
+
+<script>
+</script>
+
+
+</body>
+</html>
